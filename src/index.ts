@@ -3,19 +3,29 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import figlet from 'figlet';
 
+import { notesCommand } from './commands/notes';
+import { todoCommand } from './commands/todo';
+
 const program = new Command();
 
 // Display CLI Banner
-console.log(
-  chalk.cyan(
-    figlet.textSync('DevTool', { horizontalLayout: 'full' })
-  )
-);
+const isHelpOrNoArgs = process.argv.length === 2 || process.argv.includes('-h') || process.argv.includes('--help');
+if (isHelpOrNoArgs) {
+  console.log(
+    chalk.cyan(
+      figlet.textSync('DevTool', { horizontalLayout: 'full' })
+    )
+  );
+}
 
 program
   .name('devtool')
   .description('A comprehensive Node.js CLI Utility for developers')
   .version('1.0.0', '-v, --version', 'Output the current version');
+
+// Register commands
+program.addCommand(notesCommand);
+program.addCommand(todoCommand);
 
 // Handle unknown commands
 program.on('command:*', function (operands) {
