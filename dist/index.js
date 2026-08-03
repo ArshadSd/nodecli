@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const commander_1 = require("commander");
+const chalk_1 = __importDefault(require("chalk"));
+const figlet_1 = __importDefault(require("figlet"));
+const program = new commander_1.Command();
+// Display CLI Banner
+console.log(chalk_1.default.cyan(figlet_1.default.textSync('DevTool', { horizontalLayout: 'full' })));
+program
+    .name('devtool')
+    .description('A comprehensive Node.js CLI Utility for developers')
+    .version('1.0.0', '-v, --version', 'Output the current version');
+// Handle unknown commands
+program.on('command:*', function (operands) {
+    console.error(chalk_1.default.red(`\nerror: unknown command '${operands[0]}'\n`));
+    program.outputHelp();
+    process.exitCode = 1;
+});
+// Parse commands
+program.parse(process.argv);
+// If no arguments provided, output help
+if (!process.argv.slice(2).length) {
+    program.outputHelp();
+}
