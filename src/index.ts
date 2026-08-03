@@ -5,6 +5,9 @@ import figlet from 'figlet';
 
 import { notesCommand } from './commands/notes';
 import { todoCommand } from './commands/todo';
+import { calcCommand } from './commands/calc';
+import { randomCommand } from './commands/random';
+import { uuidCommand } from './commands/uuid';
 
 const program = new Command();
 
@@ -26,6 +29,9 @@ program
 // Register commands
 program.addCommand(notesCommand);
 program.addCommand(todoCommand);
+program.addCommand(calcCommand);
+program.addCommand(randomCommand);
+program.addCommand(uuidCommand);
 
 // Handle unknown commands
 program.on('command:*', function (operands) {

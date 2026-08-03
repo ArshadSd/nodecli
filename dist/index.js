@@ -9,6 +9,9 @@ const chalk_1 = __importDefault(require("chalk"));
 const figlet_1 = __importDefault(require("figlet"));
 const notes_1 = require("./commands/notes");
 const todo_1 = require("./commands/todo");
+const calc_1 = require("./commands/calc");
+const random_1 = require("./commands/random");
+const uuid_1 = require("./commands/uuid");
 const program = new commander_1.Command();
 // Display CLI Banner
 const isHelpOrNoArgs = process.argv.length === 2 || process.argv.includes('-h') || process.argv.includes('--help');
@@ -22,6 +25,9 @@ program
 // Register commands
 program.addCommand(notes_1.notesCommand);
 program.addCommand(todo_1.todoCommand);
+program.addCommand(calc_1.calcCommand);
+program.addCommand(random_1.randomCommand);
+program.addCommand(uuid_1.uuidCommand);
 // Handle unknown commands
 program.on('command:*', function (operands) {
     console.error(chalk_1.default.red(`\nerror: unknown command '${operands[0]}'\n`));
