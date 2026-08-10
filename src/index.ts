@@ -8,6 +8,8 @@ import { todoCommand } from './commands/todo';
 import { calcCommand } from './commands/calc';
 import { randomCommand } from './commands/random';
 import { uuidCommand } from './commands/uuid';
+import { systemCommand } from './commands/system';
+import { filesCommand } from './commands/files';
 
 const program = new Command();
 
@@ -32,6 +34,8 @@ program.addCommand(todoCommand);
 program.addCommand(calcCommand);
 program.addCommand(randomCommand);
 program.addCommand(uuidCommand);
+program.addCommand(systemCommand);
+program.addCommand(filesCommand);
 
 // Handle unknown commands
 program.on('command:*', function (operands) {
